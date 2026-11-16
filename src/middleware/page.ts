@@ -1,7 +1,7 @@
 import * as React from "react";
 import { site } from "@/content/site";
 
-export const MAINTENANCE_MODE = true;
+export const MAINTENANCE_MODE = false;
 
 export function MaintenancePage() {
   return React.createElement(
