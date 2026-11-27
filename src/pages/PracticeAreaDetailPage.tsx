@@ -79,8 +79,8 @@ export default function PracticeAreaDetailPage() {
       </Section>
 
       <Section tone="sand">
-        <SectionHeading eyebrow="How We Work On It" headline="The Same Five Steps, Every Matter." />
-        <ol className="mt-12 grid gap-px bg-border md:grid-cols-3 lg:grid-cols-5">
+        <SectionHeading eyebrow="How We Work On It" headline="The Same Six Steps, Every Matter." />
+        <ol className="mt-12 grid gap-px bg-border md:grid-cols-3">
           {approachSteps.map((step) => (
             <li key={step.number} className="bg-background p-6">
               <span className="font-display text-3xl text-accent/35">{step.number}</span>

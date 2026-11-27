@@ -8,10 +8,10 @@ import { sections } from "@/content/homepage";
 import { dur, ease, enter, gsap, mq, onEnter, stagger, useMotion } from "@/lib/motion";
 
 /**
- * Section 09 — Our Approach. Understand → Assess → Advise → Execute → Support.
+ * Section 09 — Our Approach. Understand → Strategise → Draft → Implement → Monitor → Protect.
  *
  * Desktop: a sticky sequence. The section pins and, as you scroll, a gold line
- * fills across the five steps; each step it reaches turns its numeral from
+ * fills across the six steps; each step it reaches turns its numeral from
  * faded to solid gold and brings its text to full strength.
  *
  * Below desktop: the standard enter, with a gold line down the left edge that
@@ -100,7 +100,7 @@ export function ApproachSection({ showCta = true }: { showCta?: boolean }) {
           className="absolute -left-px bottom-0 top-0 z-10 w-px origin-top bg-accent md:hidden"
         />
 
-        <ol data-step="list" className="grid gap-px bg-border md:grid-cols-3 lg:grid-cols-5">
+        <ol data-step="list" className="grid gap-px bg-border md:grid-cols-2 lg:grid-cols-3">
           {approachSteps.map((step, index) => (
             <Reveal
               as="li"

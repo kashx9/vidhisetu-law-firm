@@ -6,7 +6,7 @@ import { Section, SectionHeading } from "@/components/common/Section";
 import { Reveal } from "@/components/common/Reveal";
 import { WhyUs } from "@/components/sections/WhyUs";
 import { usePageMeta } from "@/hooks/usePageMeta";
-import { aboutIntro, philosophy, values, team, engagementModel } from "@/content/about";
+import { aboutIntro, mission, vision, values, team, engagementModel } from "@/content/about";
 import { getPracticeArea } from "@/content/practiceAreas";
 import { site } from "@/content/site";
 
@@ -24,7 +24,7 @@ export default function AboutPage() {
 
       <Section>
         <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-          <SectionHeading eyebrow="The Firm" headline="Why VidhiSetu Exists." />
+          <SectionHeading eyebrow="Who We Are" headline="Building Strong Legal Foundations for Businesses." />
           <div className="space-y-5">
             {aboutIntro.body.map((paragraph) => (
               <p key={paragraph} className="text-[1.0625rem] leading-relaxed text-muted-foreground">
@@ -36,18 +36,24 @@ export default function AboutPage() {
       </Section>
 
       <Section tone="sand">
-        <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-          <SectionHeading eyebrow={philosophy.eyebrow} headline={philosophy.headline} />
-          <div className="space-y-5">
-            {philosophy.body.map((paragraph) => (
-              <p key={paragraph} className="text-[1.0625rem] leading-relaxed text-muted-foreground">
-                {paragraph}
-              </p>
-            ))}
-          </div>
+        <div className="grid gap-px bg-border md:grid-cols-2">
+          {[mission, vision].map((item, index) => (
+            <Reveal key={item.eyebrow} delay={index * 60}>
+              <div className="h-full bg-background p-8 lg:p-10">
+                <p className="text-xs uppercase tracking-eyebrow text-accent">{item.eyebrow}</p>
+                <p className="mt-5 font-display text-xl leading-snug text-primary lg:text-2xl">
+                  {item.body}
+                </p>
+              </div>
+            </Reveal>
+          ))}
         </div>
 
-        <div className="mt-16 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-20">
+          <SectionHeading eyebrow="Our Values" headline="The Principles Behind Every Engagement." />
+        </div>
+
+        <div className="mt-12 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-5">
           {values.map((value, index) => (
             <Reveal key={value.title} delay={index * 40}>
               <div className="h-full bg-background p-7">

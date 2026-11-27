@@ -29,10 +29,10 @@ export { hero, trustStrip, sections } from "./homepage";
 export { practiceAreas, getPracticeArea, featuredPracticeAreas } from "./practiceAreas";
 export { industries, getIndustry } from "./industries";
 export { differentiators } from "./whyUs";
-export { approachSteps, approachPrinciples } from "./approach";
+export { approachIntro, approachSteps, approachClosing } from "./approach";
 export { startupJourney } from "./startupJourney";
 export { retainerPlans, retainerInclusions, retainerFaqs, showPricing } from "./retainers";
-export { aboutIntro, philosophy, values, team, engagementModel } from "./about";
+export { aboutIntro, mission, vision, values, team, engagementModel } from "./about";
 export {
   consultationModes,
   enquiryTopics,

@@ -4,42 +4,48 @@
  */
 
 export const aboutIntro = {
-  eyebrow: "About VidhiSetu",
-  headline: "A Law Firm Built for How Businesses Actually Operate.",
-  lead: "VidhiSetu is a legal consultancy advising businesses, startups and institutions on the legal questions that shape commercial outcomes — how a company is structured, what it agrees to, what it owns, what it must comply with, and what happens when a relationship breaks down.",
+  eyebrow: "About Us",
+  headline: "Our Story",
+  lead: "Vidhi Setu was established with the vision of making legal support more accessible, practical and aligned with the evolving needs of businesses.",
   body: [
-    "The firm was founded on a straightforward observation: most businesses do not need more legal information. They need someone who understands their business well enough to tell them what to do about it.",
-    "That shapes how we work. We take time to understand the commercial context before advising. We state a position rather than listing possibilities. And we stay engaged after the document is signed, because that is usually when the questions that matter start arriving.",
+    "We believe that legal services should not be limited to resolving disputes or addressing problems after they arise. A strong legal foundation is essential for businesses to operate confidently, manage risks and grow sustainably.",
+    "Vidhi Setu focuses on preventive legal infrastructure and strategic legal advisory, helping startups, MSMEs and established organisations navigate their legal requirements through structured, business-oriented solutions.",
+    "Our work brings together legal expertise, commercial understanding and a practical approach to help businesses make informed decisions at every stage of their journey.",
   ],
 };
 
-export const philosophy = {
-  eyebrow: "Business-First Legal Approach",
-  headline: "Legal Advice Is Only Useful If Someone Can Act on It.",
-  body: [
-    "A legal opinion that ends in 'it depends' has moved the problem, not solved it. We aim for advice that a founder, a CFO or a board can act on in the same meeting in which they receive it.",
-    "That means being clear about what the law requires, what is negotiable, what the realistic downside is, and what we would do in your position. Where the answer is genuinely uncertain we say so, and we say what we would do about the uncertainty.",
-  ],
+export const mission = {
+  eyebrow: "Our Mission",
+  body: "To empower businesses with accessible, proactive and practical legal solutions that strengthen their legal foundations, improve governance, minimise risks and support sustainable growth.",
+};
+
+export const vision = {
+  eyebrow: "Our Vision",
+  body: "To become a trusted legal advisory partner for businesses by making preventive legal management an integral part of business strategy, governance and decision-making.",
 };
 
 export type Value = { title: string; body: string };
 
 export const values: Value[] = [
   {
-    title: "Clarity over complexity",
-    body: "If a client cannot explain our advice to their board in two sentences, we have not finished the work.",
+    title: "Integrity & Ethics",
+    body: "We uphold professional integrity, confidentiality and ethical standards in every engagement.",
   },
   {
-    title: "Prevention over reaction",
-    body: "We would rather be paid to stop something happening than to argue about it afterwards.",
+    title: "Precision & Clarity",
+    body: "We believe legal advice should be clear, accurate and easy to implement.",
   },
   {
-    title: "Commercial honesty",
-    body: "We tell clients when a matter is not worth pursuing, and when a problem does not need a lawyer at all.",
+    title: "Client-Centric Approach",
+    body: "We understand each client's business objectives and tailor our solutions to their specific requirements.",
   },
   {
-    title: "Continuity of counsel",
-    body: "The person who understands the matter stays on the matter. Institutional memory is the point.",
+    title: "Prevention Before Resolution",
+    body: "We focus on identifying legal risks early and building systems that minimise future complications.",
+  },
+  {
+    title: "Accountability & Commitment",
+    body: "We value responsibility, transparency and consistent professional support.",
   },
 ];
 

@@ -70,7 +70,7 @@ export const sections = {
     eyebrow: "Our Approach",
     headline: "A Clear, Practical Approach to Legal Problems.",
     supporting:
-      "The same five steps on every matter, whether it is a single contract review or a multi-year advisory relationship.",
+      "Understand. Strategise. Implement. Protect. A structured, business-oriented approach to every engagement.",
     cta: { label: "Read Our Approach", href: "/approach" },
   },
   blog: {
