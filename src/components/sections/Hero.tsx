@@ -6,13 +6,11 @@ import { hero } from "@/content/homepage";
 import { site } from "@/content/site";
 import { Magnetic } from "@/components/motion/Magnetic";
 import {
-  countUp,
   dur,
   ease,
   enterFrom,
   eyebrowIn,
   gsap,
-  mq,
   revealHeading,
   stagger,
   useMotion,
@@ -20,180 +18,122 @@ import {
 } from "@/lib/motion";
 
 /**
- * Section 02 — Hero.
- * Editorial composition rather than stock imagery: a two-column split with an
- * asymmetric rule structure on the right. Restrained, no gradient, no gavel.
+ * The source illustration is black ink on mustard. `grayscale + contrast`
+ * pushes the mustard to white and keeps the ink, then `multiply` drops the
+ * white onto the ivory paper — so the yellow disappears and only a faint ink
+ * drawing is left. Multiply needs an opaque backdrop inside its own stacking
+ * context, which is why the drift layer carries `bg-background`.
  */
+const ART_SRC = "/hero-scales.jpg";
+/** Keeps the head in frame when the artwork is cropped to the hero. */
+const ART_POSITION = "50% 72%";
+
 export function Hero() {
   const ref = useMotion<HTMLElement>((scope) => {
-    const mm = gsap.matchMedia();
-
-    // The load sequence. The figure rises into frame first — revealed from the
-    // ground up, settling out of a soft focus — and the words follow her in.
+    // The load sequence: the drawing surfaces first, the words follow.
     const cleanup = revealHeading(scope.querySelector("h1"), (words) =>
       gsap
         .timeline()
         .fromTo(
-          "[data-hero='image']",
-          { clipPath: "inset(100% 0% 0% 0%)", scale: 1.08, filter: "blur(14px)" },
-          {
-            clipPath: "inset(0% 0% 0% 0%)",
-            scale: 1,
-            filter: "blur(0px)",
-            duration: dur.slow * 1.4,
-            ease: ease.out,
-            clearProps: "filter,clipPath",
-          },
+          "[data-hero='art']",
+          { opacity: 0, scale: 1.04 },
+          { opacity: 1, scale: 1, duration: dur.slow * 1.6, ease: ease.out },
           0,
         )
         .add(eyebrowIn(scope), 0.15)
         .from(words, wordRise, 0.35)
         .from("[data-motion='lead']", { ...enterFrom }, "-=0.3")
         .from("[data-motion='actions'] > *", { ...enterFrom, stagger: stagger.items }, "-=0.45")
-        .from("[data-motion='markers'] > *", { ...enterFrom, stagger: stagger.items }, "-=0.4")
-        .from("[data-motion='caption']", { ...enterFrom }, "-=0.5"),
+        .from("[data-motion='tagline']", { ...enterFrom }, "-=0.4")
+        .from("[data-motion='markers'] > *", { ...enterFrom, stagger: stagger.items }, "-=0.4"),
     );
 
-    // The markers count up to whatever figure the content file states.
-    gsap.utils
-      .toArray<HTMLElement>("[data-motion='marker-value']")
-      .forEach((el) => countUp(el, scope));
-
-    // She drifts up a little slower than the page, which is what keeps her
-    // feeling set into the background rather than pasted onto it.
-    gsap.to("[data-hero='image']", {
-      yPercent: -8,
+    // On scroll the drawing simply fades away as the hero leaves the screen.
+    gsap.to("[data-hero='drift']", {
+      opacity: 0,
       ease: "none",
-      scrollTrigger: { trigger: scope, start: "top top", end: "bottom top", scrub: true },
+      scrollTrigger: { trigger: scope, start: "top top", end: "70% top", scrub: 0.6 },
     });
 
-    // A gentle tilt toward the cursor — precise pointers only.
-    mm.add(mq.finePointer, () => {
-      const card = scope.querySelector<HTMLElement>("[data-motion='tilt']");
-      if (!card) return;
-      gsap.set(card, { transformPerspective: 1200, transformOrigin: "50% 50%" });
-      const toX = gsap.quickTo(card, "rotationY", { duration: dur.slow, ease: ease.out });
-      const toY = gsap.quickTo(card, "rotationX", { duration: dur.slow, ease: ease.out });
-      const onMove = (event: PointerEvent) => {
-        const rect = card.getBoundingClientRect();
-        const nx = (event.clientX - (rect.left + rect.width / 2)) / (window.innerWidth / 2);
-        const ny = (event.clientY - (rect.top + rect.height / 2)) / (window.innerHeight / 2);
-        toX(gsap.utils.clamp(-1, 1, nx) * 4);
-        toY(gsap.utils.clamp(-1, 1, ny) * -4);
-      };
-      const onLeave = () => {
-        toX(0);
-        toY(0);
-      };
-      scope.addEventListener("pointermove", onMove);
-      scope.addEventListener("pointerleave", onLeave);
-      return () => {
-        scope.removeEventListener("pointermove", onMove);
-        scope.removeEventListener("pointerleave", onLeave);
-      };
-    });
-
-    return () => {
-      cleanup();
-      mm.revert();
-    };
+    return cleanup;
   });
 
   return (
-    <section
-      ref={ref}
-      className="relative overflow-hidden border-b border-border bg-background"
-    >
-      <Container className="relative grid gap-16 py-20 md:py-28 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-20">
-        <div>
-          <Eyebrow>{hero.eyebrow}</Eyebrow>
-
-          <h1 className="mt-6 max-w-[18ch] font-display text-[2.5rem] leading-[1.08] text-primary md:text-[3.5rem] lg:text-[4rem]">
-            {hero.headline}
-          </h1>
-
-          <p
-            data-motion="lead"
-            className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground"
-          >
-            {hero.supporting}
-          </p>
-
-          <div data-motion="actions" className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <Magnetic>
-              <Button asChild size="lg" className="w-full sm:w-auto">
-                <Link to={site.cta.primary.href}>
-                  {site.cta.primary.label}
-                  <ArrowRight aria-hidden />
-                </Link>
-              </Button>
-            </Magnetic>
-            <Button asChild size="lg" variant="outline">
-              <Link to={site.cta.secondary.href}>{site.cta.secondary.label}</Link>
-            </Button>
-          </div>
-
-          <dl
-            data-motion="markers"
-            className="mt-14 grid max-w-lg grid-cols-3 gap-6 border-t border-border pt-8"
-          >
-            {hero.markers.map((marker) => (
-              <div key={marker.label}>
-                <dt className="sr-only">{marker.label}</dt>
-                <dd>
-                  <span
-                    data-motion="marker-value"
-                    className="block font-display text-3xl text-primary"
-                  >
-                    {marker.value}
-                  </span>
-                  <span className="mt-2 block text-xs leading-snug text-muted-foreground">
-                    {marker.label}
-                  </span>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-
-        {/*
-          The figure, set into the page rather than framed on it. Two things do
-          the blending: `mix-blend-multiply` drops the artwork's white field
-          onto the ivory (which is why the panel carries an explicit background
-          — multiply needs an opaque surface in its own stacking context, and
-          the tilt transform creates one), and the radial mask dissolves her
-          edges so there is no rectangle anywhere.
-        */}
-        <div data-motion="panel" className="relative hidden lg:block">
-          <div data-motion="tilt" className="relative aspect-[3/4] w-full bg-background">
+    <section ref={ref} className="relative isolate overflow-hidden border-b border-border bg-background">
+      {/* Background artwork — decorative. */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        <div data-hero="art" className="absolute inset-0">
+          <div data-hero="drift" className="absolute inset-0 isolate bg-background">
             <img
-              data-hero="image"
-              src="/hero-justice.jpg"
+              src={ART_SRC}
               alt=""
-              width={675}
-              height={1200}
+              width={736}
+              height={485}
               loading="eager"
               decoding="async"
-              className="absolute inset-0 h-full w-full object-contain object-bottom mix-blend-multiply"
-              style={{
-                maskImage:
-                  "radial-gradient(118% 92% at 58% 38%, #000 52%, rgba(0,0,0,0.45) 78%, transparent 100%)",
-                WebkitMaskImage:
-                  "radial-gradient(118% 92% at 58% 38%, #000 52%, rgba(0,0,0,0.45) 78%, transparent 100%)",
-              }}
+              className="absolute inset-0 h-full w-full object-cover opacity-[0.09] mix-blend-multiply"
+              style={{ filter: "grayscale(1) contrast(2.6)", objectPosition: ART_POSITION }}
             />
           </div>
-
-          {/* Sits under the figure, not over her — she dissolves into this rule. */} 
-          <div data-motion="caption" className="mt-6 border-t border-border pt-5">
-            <p className="font-display text-lg italic leading-snug text-primary">
-              Vidhi Setu- “Ask. Understand. Act.- The Vidhi Setu Way”.
-            </p>
-            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-              Between what the law requires and what your business is trying to do.
-            </p>
-          </div>
         </div>
+        {/* Softens the drawing where the headline sits so the type stays crisp. */}
+        <div className="absolute inset-0 bg-[radial-gradient(60%_45%_at_50%_42%,hsl(var(--background)/0.7),transparent_75%)]" />
+      </div>
+
+      <Container
+        data-hero="content"
+        className="flex min-h-[calc(100svh-5rem)] flex-col items-center justify-center py-20 text-center md:py-24"
+      >
+        <Eyebrow>{hero.eyebrow}</Eyebrow>
+
+        <h1 className="mx-auto mt-6 max-w-[18ch] font-display text-[2.5rem] leading-[1.08] text-primary md:text-[3.5rem] lg:text-[4.25rem]">
+          {hero.headline}
+        </h1>
+
+        <p
+          data-motion="lead"
+          className="mx-auto mt-7 max-w-2xl text-balance text-lg leading-relaxed text-primary/75"
+        >
+          {hero.supporting}
+        </p>
+
+        <div
+          data-motion="actions"
+          className="mt-10 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row"
+        >
+          <Magnetic>
+            <Button asChild size="lg" className="w-full sm:w-auto">
+              <Link to={site.cta.primary.href}>
+                {site.cta.primary.label}
+                <ArrowRight aria-hidden />
+              </Link>
+            </Button>
+          </Magnetic>
+          <Button asChild size="lg" variant="outline" className="bg-background/80">
+            <Link to={site.cta.secondary.href}>{site.cta.secondary.label}</Link>
+          </Button>
+        </div>
+
+        <p data-motion="tagline" className="mt-8 text-balance font-display text-lg italic text-primary/80">
+          {hero.tagline}
+        </p>
+
+        <dl
+          data-motion="markers"
+          className="mx-auto mt-12 grid w-full max-w-lg grid-cols-3 gap-6 border-t border-border pt-8"
+        >
+          {hero.markers.map((marker) => (
+            <div key={marker.label}>
+              <dt className="sr-only">{marker.label}</dt>
+              <dd>
+                <span className="block font-display text-3xl text-primary">{marker.value}</span>
+                <span className="mt-2 block text-xs leading-snug text-primary/70">
+                  {marker.label}
+                </span>
+              </dd>
+            </div>
+          ))}
+        </dl>
       </Container>
     </section>
   );

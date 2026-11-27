@@ -36,7 +36,7 @@ export const site = {
   offices: [
     {
       label: "Principal Office",
-      city: "Ahmedabad",
+      city: "New Delhi",
       lines: [
         "400-A, 4th Floor",
         "12 Ajit Singh House, Yusuf Sarai",

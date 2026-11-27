@@ -12,7 +12,9 @@ export const hero = {
   eyebrow: "Legal Advisory & Representation",
   headline: "Legal Counsel for Businesses That Are Built to Last.",
   supporting:
-    "Strategic legal and business advisory for startups, MSMEs, enterprises and institutions, spanning corporate structuring, contracts, regulatory compliance, intellectual property, due diligence, litigation support and dispute resolution building legally sound, compliant and investment-ready businesses",
+    "Strategic legal and business advisory for startups, MSMEs, enterprises and institutions — building legally sound, compliant and investment-ready businesses.",
+  /** Signature line, set in italic under the hero CTAs. */
+  tagline: "Ask. Understand. Act. — The Vidhi Setu Way.",
   /** Quiet credibility markers under the hero CTAs. Keep these factual. */
   markers: [
     { value: "35+", label: "Years of combined practice" },
@@ -41,7 +43,7 @@ export const sections = {
   },
   whyUs: {
     eyebrow: "Why Clients Choose VidhiSetu",
-    headline: "More Than Legal Advice. A Business-Minded Legal Partner.",
+    headline: "A Business-Minded Legal Partner.",
     supporting:
       "Clients stay with us because the advice accounts for what they are actually trying to achieve.",
   },
@@ -60,7 +62,7 @@ export const sections = {
     cta: { label: "Explore Startup Legal Services", href: "/startup-legal" },
   },
   retainer: {
-    eyebrow: "Legal Retainers Services",
+    eyebrow: "Legal Retainer Services",
     headline: "Continuous Legal Support. Proactive Risk Management.",
     supporting:
       "Our legal retainer services provide businesses with ongoing access to legal expertise, timely advisory and proactive compliance support. Through a structured, long-term engagement, we help identify potential risks, address legal requirements and manage legal costs with greater predictability enabling businesses to operate with confidence and focus on growth.",
