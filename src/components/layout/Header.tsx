@@ -65,7 +65,7 @@ export function Header() {
           scrolled ? "h-[3.75rem]" : "h-20",
         )}
       >
-        <Logo />
+        <Logo showDescriptor={false} />
 
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
           {primaryNav.map((item) =>
