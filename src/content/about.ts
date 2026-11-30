@@ -114,3 +114,50 @@ export const engagementModel = [
     body: "Assessment first, then conduct of proceedings with scheduled reporting and a settlement position kept under review throughout.",
   },
 ];
+
+/** "Why Choose Vidhi Setu?" — the About page's own version of the why-us band. */
+export const aboutWhyUs = {
+  eyebrow: "Why Choose Vidhi Setu?",
+  headline: "Legal Clarity. Business Confidence. Stronger Foundations.",
+  reasons: [
+    {
+      title: "Preventive Legal Advisory",
+      body: "We focus on identifying legal gaps and addressing potential risks before they become business challenges.",
+    },
+    {
+      title: "Business-Oriented Solutions",
+      body: "Our recommendations are designed around your business objectives, operational requirements and commercial realities.",
+    },
+    {
+      title: "Comprehensive Legal Support",
+      body: "From business formation and contracts to compliance, governance and dispute resolution, we provide support across key stages of the business lifecycle.",
+    },
+    {
+      title: "Structured Legal Management",
+      body: "We help businesses organise their legal documentation, contractual obligations and compliance requirements through systematic legal processes.",
+    },
+    {
+      title: "Professional Expertise",
+      body: "Our team brings together experience across corporate advisory, litigation, arbitration, contracts and business strategy.",
+    },
+  ],
+  clients: {
+    headline: "Who We Work With",
+    intro: "We support businesses and organisations at different stages of their journey, including:",
+    list: [
+      "Startups and Emerging Businesses",
+      "Founders and Entrepreneurs",
+      "Micro, Small and Medium Enterprises (MSMEs)",
+      "Corporate and Established Businesses",
+      "Investors and Business Partners",
+      "Educational Institutions and Other Organisations",
+    ],
+  },
+  closing: {
+    headline: "Let's Build a Stronger Legal Foundation",
+    body: "Whether you are starting a business, entering into a commercial arrangement, expanding operations or strengthening your compliance framework, Vidhi Setu can help you approach your legal requirements with greater clarity.",
+    tagline: "Ask. Understand. Act. – The Vidhi Setu Way.",
+    primary: { label: "Contact Us", href: "/contact" },
+    secondary: { label: "Explore Our Services", href: "/practice-areas" },
+  },
+};

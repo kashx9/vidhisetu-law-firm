@@ -18,7 +18,7 @@ import { cn } from "@/lib/utils";
  */
 export function Logo({
   tone = "light",
-  showDescriptor = true,
+  showDescriptor = false,
   className,
 }: {
   tone?: "light" | "dark";

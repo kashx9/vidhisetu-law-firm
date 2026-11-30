@@ -4,6 +4,7 @@ import { Toaster } from "sonner";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { StickyConsultBar } from "./StickyConsultBar";
+import { DisclaimerGate } from "./DisclaimerGate";
 import {
   dur,
   ease,
@@ -69,6 +70,7 @@ export function SiteLayout() {
         </main>
         <Footer />
         <StickyConsultBar />
+        <DisclaimerGate />
         <Toaster
           position="bottom-right"
           toastOptions={{

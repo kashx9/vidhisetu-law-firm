@@ -4,9 +4,8 @@ import { Button } from "@/components/ui/button";
 import { PageHero } from "@/components/common/PageHero";
 import { Section, SectionHeading } from "@/components/common/Section";
 import { Reveal } from "@/components/common/Reveal";
-import { WhyUs } from "@/components/sections/WhyUs";
 import { usePageMeta } from "@/hooks/usePageMeta";
-import { aboutIntro, mission, vision, values, team, engagementModel } from "@/content/about";
+import { aboutIntro, aboutWhyUs, mission, vision, values, team, engagementModel } from "@/content/about";
 import { getPracticeArea } from "@/content/practiceAreas";
 import { site } from "@/content/site";
 
@@ -65,7 +64,68 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <WhyUs />
+      <Section tone="ink">
+        <SectionHeading eyebrow={aboutWhyUs.eyebrow} headline={aboutWhyUs.headline} tone="dark" />
+        <div className="mt-14 grid gap-x-12 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+          {aboutWhyUs.reasons.map((reason, index) => (
+            <Reveal key={reason.title} delay={index * 60} className="h-full">
+              <div className="h-full border-t border-primary-foreground/20 pt-6">
+                <h3 className="font-display text-xl text-primary-foreground">{reason.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-primary-foreground/65">
+                  {reason.body}
+                </p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+
+        <div className="mt-20 grid gap-10 border-t border-primary-foreground/20 pt-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+          <div>
+            <h3 className="font-display text-2xl text-primary-foreground">
+              {aboutWhyUs.clients.headline}
+            </h3>
+            <p className="mt-3 text-sm leading-relaxed text-primary-foreground/65">
+              {aboutWhyUs.clients.intro}
+            </p>
+          </div>
+          <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+            {aboutWhyUs.clients.list.map((client) => (
+              <li
+                key={client}
+                className="border-t border-primary-foreground/15 pt-4 font-display text-lg text-primary-foreground/85"
+              >
+                {client}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="mt-20 border-t border-primary-foreground/20 pt-12 text-center">
+          <h3 className="font-display text-3xl text-primary-foreground md:text-4xl">
+            {aboutWhyUs.closing.headline}
+          </h3>
+          <p className="mx-auto mt-5 max-w-2xl text-balance leading-relaxed text-primary-foreground/70">
+            {aboutWhyUs.closing.body}
+          </p>
+          <p className="mt-6 font-display text-lg italic text-accent">{aboutWhyUs.closing.tagline}</p>
+          <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+            <Button asChild variant="accent" size="lg">
+              <Link to={aboutWhyUs.closing.primary.href}>
+                {aboutWhyUs.closing.primary.label}
+                <ArrowRight aria-hidden />
+              </Link>
+            </Button>
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="border-primary-foreground/30 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"
+            >
+              <Link to={aboutWhyUs.closing.secondary.href}>{aboutWhyUs.closing.secondary.label}</Link>
+            </Button>
+          </div>
+        </div>
+      </Section>
 
       <Section>
         <SectionHeading
