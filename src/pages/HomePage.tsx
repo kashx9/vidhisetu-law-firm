@@ -5,6 +5,7 @@ import { WhyUs } from "@/components/sections/WhyUs";
 import { IndustryGrid } from "@/components/sections/IndustryGrid";
 import { StartupJourneySection } from "@/components/sections/StartupJourneySection";
 import { RetainerBand } from "@/components/sections/RetainerBand";
+import { ClmSection } from "@/components/sections/ClmSection";
 import { ApproachSection } from "@/components/sections/ApproachSection";
 import { BlogPreview } from "@/components/sections/BlogPreview";
 import { ConsultationBand } from "@/components/sections/ConsultationBand";
@@ -15,7 +16,7 @@ import { site } from "@/content/site";
 /**
  * Homepage — follows the one-line blueprint from the brief:
  * Header → Hero → Trust Strip → What We Do → Why VidhiSetu → Industry Expertise
- * → Startup Legal Journey → Legal Retainer → Our Approach → Blog
+ * → Startup Legal Journey → Legal Retainer → CLM Tool → Our Approach → Blog
  * → Consultation CTA → Footer
  */
 export default function HomePage() {
@@ -30,6 +31,7 @@ export default function HomePage() {
       <IndustryGrid />
       <StartupJourneySection />
       <RetainerBand />
+      <ClmSection />
       <ApproachSection />
       <BlogPreview />
       <ConsultationBand />

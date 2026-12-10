@@ -105,7 +105,7 @@ export function Footer() {
 
         <div className="mt-8 flex flex-col gap-4 text-xs text-primary-foreground/45 md:flex-row md:items-center md:justify-between">
           <p>
-            © {site.copyrightFrom}–{year} {site.legalName}. All rights reserved.
+            © {year} Vidhisetu
           </p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {legalNav.map((link) => (

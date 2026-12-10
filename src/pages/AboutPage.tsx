@@ -9,6 +9,12 @@ import { aboutIntro, aboutWhyUs, mission, vision, values, team, engagementModel 
 import { getPracticeArea } from "@/content/practiceAreas";
 import { site } from "@/content/site";
 
+/**
+ * The team section is kept in the code but hidden until real profiles are
+ * ready. Set to true to show it again; the people live in src/content/about.ts.
+ */
+const SHOW_TEAM = false;
+
 export default function AboutPage() {
   usePageMeta({ title: `About Us — ${site.name}`, description: aboutIntro.lead });
 
@@ -127,6 +133,7 @@ export default function AboutPage() {
         </div>
       </Section>
 
+      {SHOW_TEAM ? (
       <Section>
         <SectionHeading
           eyebrow="Team"
@@ -177,6 +184,7 @@ export default function AboutPage() {
           ))}
         </div>
       </Section>
+      ) : null}
 
       <Section tone="ink">
         <SectionHeading eyebrow="How We Work" headline="Four Ways Clients Engage Us." tone="dark" />

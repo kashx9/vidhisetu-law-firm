@@ -75,6 +75,29 @@ export const sections = {
       "Understand. Strategise. Implement. Protect. A structured, business-oriented approach to every engagement.",
     cta: { label: "Read Our Approach", href: "/approach" },
   },
+  clm: {
+    eyebrow: "Contract Lifecycle Management",
+    headline: "Review Contracts the Way Our Lawyers Do.",
+    supporting:
+      "Our CLM tool extracts the clauses that matter, checks them against a lawyer-built playbook and flags the risks — so your team knows what needs attention before anything is signed.",
+    /** The CLM product's own website. Opens in a new tab. */
+    href: "https://vidhisetu.co.in",
+    cta: "Visit the CLM Platform",
+    features: [
+      {
+        title: "Clause Extraction",
+        body: "Key clauses are identified and pulled out of the contract automatically.",
+      },
+      {
+        title: "Playbook Review",
+        body: "Each clause is compared against a playbook written by lawyers.",
+      },
+      {
+        title: "Risk Analysis",
+        body: "Deviations and risks are flagged so they can be addressed early.",
+      },
+    ],
+  },
   blog: {
     eyebrow: "From the Blog",
     headline: "Legal Insights for Better Business Decisions.",
