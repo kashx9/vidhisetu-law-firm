@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Mail, Phone } from "lucide-react";
+import { Clock, Mail, Phone } from "lucide-react";
 import { Container } from "@/components/common/Section";
 import { Logo } from "@/components/common/Logo";
 import { footerNav, legalNav } from "@/content/navigation";
@@ -44,6 +44,10 @@ export function Footer() {
                 <Mail aria-hidden className="h-4 w-4 text-accent" />
                 {site.contact.email}
               </a>
+              <p className="flex items-center gap-3 text-primary-foreground/80">
+                <Clock aria-hidden className="h-4 w-4 text-accent" />
+                {site.contact.officeHours}
+              </p>
             </div>
 
             <div className="mt-8 flex gap-3">

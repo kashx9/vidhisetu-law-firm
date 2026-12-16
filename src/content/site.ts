@@ -16,7 +16,9 @@ export const site = {
   legalName: "VidhiSetu Legal LLP",
   /** Rendered under the wordmark in the header and footer. */
   descriptor: "Law Firm",
-  tagline: "Legal Counsel for Businesses That Are Built to Last",
+  /** The CLM tool's own website — used by the nav button and the homepage CLM section. */
+  clmUrl: "https://vidhisetu.co.in",
+  tagline: "Legal Consultants for Businesses That Are Built to Last",
   positioning:
     "Strategic legal advisory for businesses, startups and institutions across contracts, compliance, transactions, intellectual property and disputes.",
   /** Short line used under the logo in the footer. */
@@ -29,7 +31,7 @@ export const site = {
     phone: "+91 9315375877",
     phoneHref: "+919315375877",
     whatsapp: "+919315375877",
-    officeHours: "Monday to Friday, 10:00 – 19:00 IST",
+    officeHours: "Monday to Saturday, 9:00 AM – 8:00 PM IST",
     responsePromise: "We respond to consultation requests within one business day.",
   },
 

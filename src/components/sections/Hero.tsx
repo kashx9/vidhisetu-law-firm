@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Container, Eyebrow } from "@/components/common/Section";
+import { Container } from "@/components/common/Section";
 import { hero } from "@/content/homepage";
 import { site } from "@/content/site";
 import { Magnetic } from "@/components/motion/Magnetic";
@@ -84,9 +84,7 @@ export function Hero() {
         data-hero="content"
         className="flex min-h-[calc(100svh-5rem)] flex-col items-center justify-center py-20 text-center md:py-24"
       >
-        <Eyebrow>{hero.eyebrow}</Eyebrow>
-
-        <h1 className="mx-auto mt-6 max-w-[18ch] font-display text-[2.5rem] leading-[1.08] text-primary md:text-[3.5rem] lg:text-[4.25rem]">
+        <h1 className="mx-auto max-w-[18ch] font-display text-[2.5rem] leading-[1.08] text-primary md:text-[3.5rem] lg:text-[4.25rem]">
           {hero.headline}
         </h1>
 

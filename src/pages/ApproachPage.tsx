@@ -33,7 +33,7 @@ export default function ApproachPage() {
               <span className="font-display text-5xl leading-none text-accent/35">
                 {step.number}
               </span>
-              <h2 className="font-display text-2xl text-primary">{step.title}</h2>
+              <h2 className="font-display text-2xl italic text-primary">{step.title}</h2>
               <p className="text-[1.0625rem] leading-relaxed text-muted-foreground">
                 {step.summary}
               </p>

@@ -8,9 +8,10 @@
  * → Consultation CTA → Footer
  */
 
+import { site } from "./site";
+
 export const hero = {
-  eyebrow: "Legal Advisory & Representation",
-  headline: "Legal Counsel for Businesses That Are Built to Last.",
+  headline: "Legal Consultants for Businesses That Are Built to Last.",
   supporting:
     "Strategic legal and business advisory for startups, MSMEs, enterprises and institutions — building legally sound, compliant and investment-ready businesses.",
   /** Signature line, set in italic under the hero CTAs. */
@@ -27,7 +28,6 @@ export const hero = {
 export const trustStrip = [
   "Corporate Advisory",
   "Commercial Contracts",
-  "Startup Legal Advisory",
   "Intellectual Property",
   "Compliance & Governance",
   "Due Diligence",
@@ -49,7 +49,7 @@ export const sections = {
   },
   industries: {
     eyebrow: "Industry Expertise",
-    headline: "Legal Counsel Built Around Your Industry.",
+    headline: "Legal Consultants Built Around Your Industry.",
     supporting:
       "Sector context changes the advice. Each of these practices has its own regulatory shape, contracting norms and failure modes.",
     cta: { label: "View All Industries", href: "/industries" },
@@ -81,7 +81,7 @@ export const sections = {
     supporting:
       "Our CLM tool extracts the clauses that matter, checks them against a lawyer-built playbook and flags the risks — so your team knows what needs attention before anything is signed.",
     /** The CLM product's own website. Opens in a new tab. */
-    href: "https://vidhisetu.co.in",
+    href: site.clmUrl,
     cta: "Visit the CLM Platform",
     features: [
       {

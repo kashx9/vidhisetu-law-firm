@@ -1,6 +1,6 @@
 import * as React from "react";
 import { Link, NavLink as RouterNavLink, useLocation } from "react-router-dom";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/common/Section";
 import { Logo } from "@/components/common/Logo";
@@ -61,13 +61,13 @@ export function Header() {
     >
       <Container
         className={cn(
-          "flex items-center justify-between gap-8 transition-[height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+          "flex items-center justify-between gap-6 transition-[height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
           scrolled ? "h-[3.75rem]" : "h-20",
         )}
       >
         <Logo showDescriptor={false} />
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-6 xl:flex" aria-label="Primary">
           {primaryNav.map((item) =>
             item.children ? (
               <div
@@ -79,7 +79,7 @@ export function Header() {
                 <Link
                   to={item.href}
                   className={cn(
-                    "flex items-center gap-1 py-2 text-[0.9375rem] transition-colors hover:text-accent",
+                    "flex items-center gap-1 whitespace-nowrap py-2 text-[0.875rem] transition-colors hover:text-accent",
                     location.pathname.startsWith(item.href) ? "text-accent" : "text-primary",
                   )}
                   aria-expanded={openMenu === item.label}
@@ -102,7 +102,7 @@ export function Header() {
                 to={item.href}
                 className={({ isActive }) =>
                   cn(
-                    "py-2 text-[0.9375rem] transition-colors hover:text-accent",
+                    "whitespace-nowrap py-2 text-[0.875rem] transition-colors hover:text-accent",
                     isActive ? "text-accent" : "text-primary",
                   )
                 }
@@ -113,7 +113,14 @@ export function Header() {
           )}
         </nav>
 
-        <div className="hidden items-center gap-5 lg:flex">
+        <div className="hidden shrink-0 items-center gap-3 xl:flex">
+          <Button asChild size="sm" variant="outline">
+            <a href={site.clmUrl} target="_blank" rel="noopener noreferrer">
+              CLM Tool
+              <ArrowUpRight aria-hidden />
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          </Button>
           <Magnetic>
             <Button asChild size="sm">
               <Link to={site.cta.primary.href}>{site.cta.primary.label}</Link>
@@ -124,7 +131,7 @@ export function Header() {
         <button
           type="button"
           onClick={() => setMobileOpen((open) => !open)}
-          className="-mr-2 p-2 text-primary lg:hidden"
+          className="-mr-2 p-2 text-primary xl:hidden"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
         >
@@ -136,7 +143,7 @@ export function Header() {
         <div
           data-lenis-prevent
           className={cn(
-            "fixed inset-x-0 bottom-0 z-40 overflow-y-auto border-t border-border bg-background lg:hidden",
+            "fixed inset-x-0 bottom-0 z-40 overflow-y-auto border-t border-border bg-background xl:hidden",
             scrolled ? "top-[3.75rem]" : "top-20",
           )}
         >
@@ -152,6 +159,12 @@ export function Header() {
             <div className="mt-8 flex flex-col gap-3">
               <Button asChild size="lg">
                 <Link to={site.cta.primary.href}>{site.cta.primary.label}</Link>
+              </Button>
+              <Button asChild variant="outline" size="lg">
+                <a href={site.clmUrl} target="_blank" rel="noopener noreferrer">
+                  CLM Tool
+                  <ArrowUpRight aria-hidden />
+                </a>
               </Button>
               <Button asChild variant="outline" size="lg">
                 <a href={`tel:${site.contact.phoneHref}`}>Call {site.contact.phone}</a>
