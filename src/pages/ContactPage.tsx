@@ -17,8 +17,8 @@ export default function ContactPage() {
     <>
       <PageHero
         eyebrow="Book a Consultation"
-        title="Have a Legal Issue? Let's Discuss It Before It Becomes a Legal Problem."
-        lead="Tell us what you are dealing with. We will tell you whether it needs legal work, what that work involves and what it is likely to cost — before you commit to anything."
+        title="Have A Legal Issue? Let's Discuss It Before It Becomes A Legal Problem."
+        lead="Tell us what you are dealing with. We will tell you whether it needs legal work, what that work involves and what it is likely to cost before you commit to anything."
         crumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]}
       />
 

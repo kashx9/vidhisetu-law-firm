@@ -60,7 +60,7 @@ export default function BlogPage() {
     <>
       <PageHero
         eyebrow="Blog"
-        title="Legal Insights for Better Business Decisions."
+        title="Legal Insights For Better Business Decisions."
         lead="Practical commentary on the legal questions our clients ask most often, written for business decision-makers rather than lawyers."
         crumbs={[{ label: "Home", href: "/" }, { label: "Blog" }]}
       />

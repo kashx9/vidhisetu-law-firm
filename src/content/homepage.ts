@@ -13,7 +13,7 @@ import { site } from "./site";
 export const hero = {
   headline: "Legal Consultants for Businesses That Are Built to Last.",
   supporting:
-    "Strategic legal and business advisory for startups, MSMEs, enterprises and institutions — building legally sound, compliant and investment-ready businesses.",
+    "Strategic legal and business advisory for startups, MSMEs, enterprises and institutions building legally sound, compliant and investment-ready businesses.",
   /** Signature line, set in italic under the hero CTAs. */
   tagline: "Ask. Understand. Act. — The Vidhi Setu Way.",
   /** Quiet credibility markers under the hero CTAs. Keep these factual. */
@@ -38,7 +38,7 @@ export const sections = {
     eyebrow: "What We Do",
     headline: "Legal Advice That Moves With Your Business.",
     supporting:
-      "Strategic legal and business advisory for startups, MSMEs, enterprises and institutions, spanning corporate structuring, contracts, regulatory compliance, intellectual property, due diligence, litigation support and dispute resolution—building legally sound, compliant and investment-ready businesses.",
+      "Strategic legal and business advisory for startups, MSMEs, enterprises and institutions, spanning corporate structuring, contracts, regulatory compliance, intellectual property, due diligence, litigation support and dispute resolution building legally sound, compliant and investment-ready businesses.",
     cta: { label: "View All Practice Areas", href: "/practice-areas" },
   },
   whyUs: {
@@ -56,7 +56,7 @@ export const sections = {
   },
   startup: {
     eyebrow: "Startup Legal",
-    headline: "From Incorporation to Investment — We Build the Legal Foundation.",
+    headline: "From Incorporation To Investment We Build The Legal Foundation.",
     supporting:
       "A single, continuous engagement across the nine stages where early-stage companies most often accumulate legal debt.",
     cta: { label: "Explore Startup Legal Services", href: "/startup-legal" },
@@ -70,9 +70,9 @@ export const sections = {
   },
   approach: {
     eyebrow: "Our Approach",
-    headline: "A Clear, Practical Approach to Legal Problems.",
+    headline: "A Clear, Practical Approach To Legal Problems.",
     supporting:
-      "Understand. Strategise. Implement. Protect. A structured, business-oriented approach to every engagement.",
+      "Understand, Strategise, Implement, Protect. A structured, business-oriented approach to every engagement.",
     cta: { label: "Read Our Approach", href: "/approach" },
   },
   clm: {
@@ -100,7 +100,7 @@ export const sections = {
   },
   blog: {
     eyebrow: "From the Blog",
-    headline: "Legal Insights for Better Business Decisions.",
+    headline: "Legal Insights For Better Business Decisions.",
     supporting:
       "Practical commentary on the legal questions our clients ask most often, written for business decision-makers rather than lawyers.",
     cta: { label: "View All Posts", href: "/blog" },

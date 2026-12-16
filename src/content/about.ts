@@ -154,7 +154,7 @@ export const aboutWhyUs = {
     ],
   },
   closing: {
-    headline: "Let's Build a Stronger Legal Foundation",
+    headline: "Let's Build A Stronger Legal Foundation",
     body: "Whether you are starting a business, entering into a commercial arrangement, expanding operations or strengthening your compliance framework, Vidhi Setu can help you approach your legal requirements with greater clarity.",
     tagline: "Ask. Understand. Act. – The Vidhi Setu Way.",
     primary: { label: "Contact Us", href: "/contact" },

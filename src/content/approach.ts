@@ -5,7 +5,7 @@
 
 export const approachIntro = {
   eyebrow: "Our Approach",
-  headline: "Understand. Strategise. Implement. Protect.",
+  headline: "Understand, Strategise, Implement, Protect.",
   lead: "At Vidhi Setu, we follow a structured and business-oriented approach to legal advisory. We look beyond individual legal issues to understand the larger business context and develop solutions that are practical, relevant and sustainable.",
 };
 
@@ -57,7 +57,7 @@ export const approachSteps: ApproachStep[] = [
 
 /** Closing statement shown on the /approach page beneath the six steps. */
 export const approachClosing = {
-  headline: "More Than Legal Advice. A Structured Approach to Business Protection.",
+  headline: "More Than Legal Advice. A Structured Approach To Business Protection.",
   body: [
     "Our objective is to make legal management a continuous part of business operations rather than a response to unexpected problems.",
     "At Vidhi Setu, we help businesses build legal clarity today so they can move forward with confidence tomorrow.",

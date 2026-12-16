@@ -26,11 +26,11 @@ export const site = {
     "A business-minded legal partner for companies that want their legal foundation built right the first time — and kept right as they grow.",
 
   contact: {
-    email: "vidhisetuconnects@gmail.com",
+    email: "rishab@vidhisetu.in",
     /** Used for mailto: and tel: links, and for click-to-call on mobile. */
-    phone: "+91 9315375877",
-    phoneHref: "+919315375877",
-    whatsapp: "+919315375877",
+    phone: "+91 9304802327",
+    phoneHref: "+919304802327",
+    whatsapp: "+919304802327",
     officeHours: "Monday to Saturday, 9:00 AM – 8:00 PM IST",
     responsePromise: "We respond to consultation requests within one business day.",
   },

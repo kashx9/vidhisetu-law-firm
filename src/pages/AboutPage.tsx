@@ -187,7 +187,7 @@ export default function AboutPage() {
       ) : null}
 
       <Section tone="ink">
-        <SectionHeading eyebrow="How We Work" headline="FOUR WAYS CLIENTS ENGAGE US." tone="dark" />
+        <SectionHeading eyebrow="How We Work" headline="Four Ways Clients Engage Us." tone="dark" />
         <div className="mt-14 grid gap-x-12 gap-y-10 md:grid-cols-2">
           {engagementModel.map((model) => (
             <div key={model.title} className="border-t border-primary-foreground/20 pt-6">
