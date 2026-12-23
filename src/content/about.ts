@@ -80,7 +80,7 @@ export const team: TeamMember[] = [
   {
     name: "Adv. Sanya Deshpande",
     role: "Partner — Regulatory & IP",
-    focus: ["compliance-governance", "intellectual-property", "trademark"],
+    focus: ["compliance-governance", "intellectual-property"],
     bio: "Builds compliance frameworks for regulated sectors and manages trademark portfolios and enforcement. Advises healthcare, education and F&B clients on licensing across states.",
     initials: "SD",
     barEnrolment: "Bar Council of Gujarat",

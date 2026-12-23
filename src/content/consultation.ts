@@ -33,7 +33,6 @@ export const enquiryRouting: Record<string, string> = {
   "due-diligence": "diligence@vidhisetu.in",
   "compliance-governance": "compliance@vidhisetu.in",
   "intellectual-property": "ip@vidhisetu.in",
-  trademark: "ip@vidhisetu.in",
   "litigation-support": "disputes@vidhisetu.in",
   "arbitration-mediation": "disputes@vidhisetu.in",
   "employment-documentation": "employment@vidhisetu.in",

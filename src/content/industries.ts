@@ -344,7 +344,7 @@ export const industries: Industry[] = [
         title: "Intellectual Property & Trademark",
         description:
           "Brand searches, trademark registration, licensing, assignments, and protection against unauthorised brand use.",
-        slug: "trademark",
+        slug: "intellectual-property",
       },
       {
         title: "Employment Documentation",

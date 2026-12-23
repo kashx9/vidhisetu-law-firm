@@ -1,5 +1,5 @@
 import { Suspense, lazy } from "react";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { MAINTENANCE_MODE, MaintenancePage } from "@/middleware/page";
 import HomePage from "@/pages/HomePage";
@@ -46,6 +46,11 @@ export default function App() {
             <Route path="about" element={<AboutPage />} />
 
             <Route path="practice-areas" element={<PracticeAreasPage />} />
+            {/* Trademark was merged into IP — keep old links working. */}
+            <Route
+              path="practice-areas/trademark"
+              element={<Navigate to="/practice-areas/intellectual-property" replace />}
+            />
             <Route path="practice-areas/:slug" element={<PracticeAreaDetailPage />} />
 
             <Route path="industries" element={<IndustriesPage />} />

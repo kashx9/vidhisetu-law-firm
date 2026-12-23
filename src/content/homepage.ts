@@ -11,9 +11,10 @@
 import { site } from "./site";
 
 export const hero = {
-  headline: "Legal Consultants for Businesses That Are Built to Last.",
-  supporting:
-    "Strategic legal and business advisory for startups, MSMEs, enterprises and institutions building legally sound, compliant and investment-ready businesses.",
+  headline: "Strategy Consulting Reliable Legal For Businesses That Matter.",
+  /** Small strip under the headline. */
+  strip: ["Consulting", "Compliance", "Growth"],
+  supporting: "Helping businesses navigate, strengthen and scale.",
   /** Signature line, set in italic under the hero CTAs. */
   tagline: "Ask. Understand. Act. — The Vidhi Setu Way.",
   /** Quiet credibility markers under the hero CTAs. Keep these factual. */

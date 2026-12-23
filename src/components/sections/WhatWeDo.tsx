@@ -181,26 +181,60 @@ export function WhatWeDo() {
             {areas.map((area, index) => {
               const Icon = getIcon(area.icon);
               const on = index === active;
+              const image = area.panelImage;
               return (
                 <div
                   key={area.slug}
                   id={`wwd-detail-${area.slug}`}
                   data-wwd="detail"
                   aria-hidden={!on}
-                  className="absolute inset-0 flex flex-col p-12"
+                  className={cn(
+                    "absolute inset-0 flex flex-col overflow-hidden p-12",
+                    image && "bg-primary",
+                  )}
                   style={on ? undefined : { opacity: 0, visibility: "hidden" }}
                 >
-                  <Icon aria-hidden className="h-8 w-8 text-accent" strokeWidth={1.25} />
-                  <h3 className="mt-8 font-display text-3xl leading-snug text-primary">
+                  {image ? (
+                    <>
+                      <img
+                        src={image}
+                        alt=""
+                        aria-hidden
+                        loading="lazy"
+                        decoding="async"
+                        className="absolute inset-0 h-full w-full object-cover"
+                        style={{ objectPosition: area.panelImagePosition ?? "100% center" }}
+                      />
+                      {/* Keeps the text side dark so the copy stays readable. */}
+                      <div
+                        aria-hidden
+                        className="absolute inset-0 bg-[linear-gradient(90deg,hsl(var(--primary))_0%,hsl(var(--primary)/0.95)_42%,hsl(var(--primary)/0.55)_68%,hsl(var(--primary)/0.1)_100%)]"
+                      />
+                    </>
+                  ) : null}
+                  <Icon aria-hidden className="relative h-8 w-8 text-accent" strokeWidth={1.25} />
+                  <h3
+                    className={cn(
+                      "relative mt-8 font-display text-3xl leading-snug",
+                      image ? "text-primary-foreground [text-shadow:0_1px_14px_hsl(var(--primary))]" : "text-primary",
+                    )}
+                  >
                     {area.title}
                   </h3>
-                  <p className="mt-4 max-w-md flex-1 text-[1.0625rem] leading-relaxed text-muted-foreground">
+                  <p
+                    className={cn(
+                      "relative mt-4 max-w-[17rem] flex-1 text-[1.0625rem] leading-relaxed",
+                      image
+                        ? "text-primary-foreground/80 [text-shadow:0_1px_10px_hsl(var(--primary))]"
+                        : "max-w-md text-muted-foreground",
+                    )}
+                  >
                     {area.headline}
                   </p>
                   <Link
                     to={`/practice-areas/${area.slug}`}
                     tabIndex={on ? undefined : -1}
-                    className="group/more mt-6 inline-flex items-center gap-1.5 self-start text-[0.75rem] uppercase tracking-eyebrow text-accent"
+                    className="group/more relative mt-6 inline-flex items-center gap-1.5 self-start text-[0.75rem] uppercase tracking-eyebrow text-accent"
                   >
                     <span className="link-sweep">Read more</span>
                     <ArrowUpRight

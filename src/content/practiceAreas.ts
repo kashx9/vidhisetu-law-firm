@@ -38,6 +38,14 @@ export type PracticeArea = {
   relatedIndustries: string[];
   /** Shown on the homepage grid when true. */
   featured: boolean;
+  /**
+   * Optional background for this area's panel in the homepage "What We Do"
+   * section. A path under public/ — the artwork should keep its left side
+   * dark and plain, because that is where the text sits.
+   */
+  panelImage?: string;
+  /** CSS object-position for `panelImage`. Defaults to "100% center". */
+  panelImagePosition?: string;
 };
 
 export const practiceAreas: PracticeArea[] = [
@@ -58,6 +66,7 @@ export const practiceAreas: PracticeArea[] = [
     ],
     relatedIndustries: ["corporates", "msmes", "startups"],
     featured: true,
+    panelImage: "/practice/corporate.png",
   },
   {
     slug: "commercial-contracts",
@@ -77,6 +86,7 @@ export const practiceAreas: PracticeArea[] = [
     ],
     relatedIndustries: ["corporates", "msmes", "automobile"],
     featured: true,
+    panelImage: "/practice/commercial.png",
   },
   {
     slug: "startup-legal-advisory",
@@ -97,6 +107,7 @@ export const practiceAreas: PracticeArea[] = [
     ],
     relatedIndustries: ["startups", "food-and-beverage", "msmes"],
     featured: true,
+    panelImage: "/practice/startup.png",
   },
   {
     slug: "due-diligence",
@@ -119,6 +130,7 @@ export const practiceAreas: PracticeArea[] = [
     note: "Financial and operational reviews are scoped according to the engagement and may involve specialist accountants, auditors, or other professionals.",
     relatedIndustries: ["corporates", "startups", "automobile"],
     featured: true,
+    panelImage: "/practice/duedili.png",
   },
   {
     slug: "compliance-governance",
@@ -139,14 +151,15 @@ export const practiceAreas: PracticeArea[] = [
     ],
     relatedIndustries: ["education", "food-and-beverage", "automobile"],
     featured: true,
+    panelImage: "/practice/compliance.png",
   },
   {
     slug: "intellectual-property",
-    title: "Intellectual Property",
+    title: "Intellectual Property & Trademark",
     headline: "Protect the Ideas Behind Your Business.",
     icon: "shield",
     intro:
-      "Intellectual property is a valuable business asset that supports innovation, brand differentiation, and commercial growth. We assist businesses in identifying, protecting, documenting, and managing their intellectual property rights, helping them establish clear ownership and make informed decisions about commercialisation.",
+      "Intellectual property is a valuable business asset that supports innovation, brand differentiation, and commercial growth. We assist businesses in identifying, protecting, documenting, and managing their intellectual property rights, helping them establish clear ownership and make informed decisions about commercialisation. Your brand represents the trust, reputation, and recognition you build in the marketplace — we also assist in securing and managing trademark rights, from preliminary searches and application filing to responding to objections and addressing infringement concerns.",
     services: [
       "IP portfolio assessment and intellectual property audits",
       "Copyright protection and documentation",
@@ -156,30 +169,18 @@ export const practiceAreas: PracticeArea[] = [
       "IP ownership clauses in founder, employment, and vendor agreements",
       "IP due diligence for investments and business transactions",
       "Advisory on infringement, enforcement, and dispute strategy",
-    ],
-    relatedIndustries: ["startups", "education", "automobile"],
-    featured: true,
-  },
-  {
-    slug: "trademark",
-    title: "Trademark",
-    headline: "Secure Your Brand. Protect Your Identity.",
-    icon: "badgeCheck",
-    intro:
-      "Your brand represents the trust, reputation, and recognition you build in the marketplace. We assist businesses in securing and managing trademark rights, from preliminary searches and application filing to responding to objections and addressing infringement concerns.",
-    services: [
       "Trademark availability searches and registrability assessments",
       "Trademark application preparation and filing",
       "Classification of goods and services",
       "Examination report responses and objection handling",
       "Opposition, counterstatement, and rectification proceedings",
       "Trademark renewal and portfolio management",
-      "Assignment, licensing, and ownership transfers",
       "Brand infringement advisory and cease-and-desist notices",
       "International trademark filing coordination",
     ],
-    relatedIndustries: ["food-and-beverage", "msmes", "startups"],
+    relatedIndustries: ["startups", "education", "automobile", "food-and-beverage", "msmes"],
     featured: true,
+    panelImage: "/practice/ip.png",
   },
   {
     slug: "litigation-support",
@@ -201,6 +202,7 @@ export const practiceAreas: PracticeArea[] = [
     ],
     relatedIndustries: ["corporates", "msmes", "automobile"],
     featured: true,
+    panelImage: "/practice/litiSupp.png",
   },
   {
     slug: "arbitration-mediation",
@@ -221,6 +223,8 @@ export const practiceAreas: PracticeArea[] = [
     ],
     relatedIndustries: ["corporates", "automobile", "msmes"],
     featured: true,
+    panelImage: "/practice/arbitration-mediation.png",
+    panelImagePosition: "72% center",
   },
   {
     slug: "employment-documentation",
@@ -242,6 +246,7 @@ export const practiceAreas: PracticeArea[] = [
     ],
     relatedIndustries: ["education", "food-and-beverage", "corporates"],
     featured: true,
+    panelImage: "/practice/empDoc.png",
   },
   {
     slug: "legal-management",
@@ -264,6 +269,7 @@ export const practiceAreas: PracticeArea[] = [
     note: "This practice area complements Vidhi Setu’s technology-enabled vision for structured legal operations and contract intelligence.",
     relatedIndustries: ["corporates", "msmes", "education"],
     featured: true,
+    panelImage: "/practice/legalRetainer.png",
   },
   {
     slug: "business-governance",
@@ -285,6 +291,7 @@ export const practiceAreas: PracticeArea[] = [
     ],
     relatedIndustries: ["corporates", "education", "msmes"],
     featured: true,
+    panelImage: "/practice/buisness.png",
   },
 ];
 

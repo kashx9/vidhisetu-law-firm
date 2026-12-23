@@ -88,12 +88,14 @@ export function Hero() {
           {hero.headline}
         </h1>
 
-        <p
-          data-motion="lead"
-          className="mx-auto mt-7 max-w-2xl text-balance text-lg leading-relaxed text-primary/75"
-        >
-          {hero.supporting}
-        </p>
+        <div data-motion="lead" className="mx-auto mt-7">
+          <p className="text-[0.75rem] font-medium uppercase italic tracking-eyebrow text-primary/75">
+            {hero.strip.join(" / ")}
+          </p>
+          <p className="mt-3 max-w-2xl text-balance text-lg italic leading-relaxed text-primary/75">
+            {hero.supporting}
+          </p>
+        </div>
 
         <div
           data-motion="actions"
