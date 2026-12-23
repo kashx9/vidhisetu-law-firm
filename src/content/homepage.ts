@@ -11,7 +11,7 @@
 import { site } from "./site";
 
 export const hero = {
-  headline: "Strategy Consulting Reliable Legal For Businesses That Matter.",
+  headline: "Strategy Consulting Reliable Legal.",
   /** Small strip under the headline. */
   strip: ["Consulting", "Compliance", "Growth"],
   supporting: "Helping businesses navigate, strengthen and scale.",
