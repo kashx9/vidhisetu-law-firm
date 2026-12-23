@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -35,7 +36,9 @@ export default function PracticeAreaDetailPage() {
   const others = practiceAreas.filter((item) => item.slug !== area.slug);
 
   return (
-    <>
+    // Keyed so moving between two of these pages starts the page fresh —
+    // otherwise the animated title keeps the previous page's words.
+    <Fragment key={area.slug}>
       <PageHero
         eyebrow={area.titleLong ?? area.title}
         title={area.headline}
@@ -186,6 +189,6 @@ export default function PracticeAreaDetailPage() {
           </ul>
         </div>
       </Section>
-    </>
+    </Fragment>
   );
 }

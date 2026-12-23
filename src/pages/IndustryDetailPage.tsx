@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { AlertTriangle, ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -31,7 +32,9 @@ export default function IndustryDetailPage() {
   const fullTitle = industry.titleLong ?? industry.title;
 
   return (
-    <>
+    // Keyed so moving between two of these pages starts the page fresh —
+    // otherwise the animated title keeps the previous page's words.
+    <Fragment key={industry.slug}>
       <PageHero
         eyebrow="Industry"
         title={fullTitle}
@@ -175,6 +178,6 @@ export default function IndustryDetailPage() {
           </ul>
         </div>
       </Section>
-    </>
+    </Fragment>
   );
 }

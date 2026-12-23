@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { PageHero } from "@/components/common/PageHero";
 import { Container } from "@/components/common/Section";
@@ -19,7 +20,9 @@ export default function LegalPage() {
   if (!doc) return <Navigate to="/legal/disclaimer" replace />;
 
   return (
-    <>
+    // Keyed so moving between two of these pages starts the page fresh —
+    // otherwise the animated title keeps the previous page's words.
+    <Fragment key={doc.slug}>
       <PageHero
         eyebrow="Legal"
         title={doc.title}
@@ -57,6 +60,6 @@ export default function LegalPage() {
           </aside>
         </div>
       </Container>
-    </>
+    </Fragment>
   );
 }

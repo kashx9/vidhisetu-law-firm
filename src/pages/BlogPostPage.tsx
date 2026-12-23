@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -49,7 +50,8 @@ export default function BlogPostPage() {
     .slice(0, 3);
 
   return (
-    <>
+    // Keyed so moving between two posts starts the page fresh.
+    <Fragment key={post.id}>
       <article>
         <Container className="pt-12 md:pt-16">
           <Link
@@ -182,6 +184,6 @@ export default function BlogPostPage() {
           </Button>
         </Section>
       ) : null}
-    </>
+    </Fragment>
   );
 }
