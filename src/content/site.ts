@@ -16,8 +16,13 @@ export const site = {
   legalName: "VidhiSetu Legal LLP",
   /** Rendered under the wordmark in the header and footer. */
   descriptor: "Law Firm",
-  /** The CLM tool's own website — used by the nav button and the homepage CLM section. */
+  /** The CLM tool's own website — used by the floating button and the homepage CLM section. */
   clmUrl: "https://vidhisetu.co.in",
+  /** Floating launcher for the CLM tool, shown on every page. */
+  clmLauncher: {
+    label: "Vidhi Setu AI",
+    caption: "Visit our AI platform",
+  },
   tagline: "Legal Consultants for Businesses That Are Built to Last",
   positioning:
     "Strategic legal advisory for businesses, startups and institutions across contracts, compliance, transactions, intellectual property and disputes.",

@@ -11,10 +11,16 @@
 import { site } from "./site";
 
 export const hero = {
-  headline: "Strategy Consulting Reliable Legal.",
-  /** Small strip under the headline. */
-  strip: ["Consulting", "Compliance", "Growth"],
-  supporting: "Helping businesses navigate, strengthen and scale.",
+  /**
+   * Set as "Consulting, *Compliance* / & Growth." — the second word in italic,
+   * a brass ampersand opening the second line.
+   */
+  headline: {
+    first: "Consulting,",
+    second: "Compliance",
+    last: "Growth.",
+  },
+  supporting: "Helping Businesses Navigate, Strengthen & Scale.",
   /** Signature line, set in italic under the hero CTAs. */
   tagline: "Ask. Understand. Act. — The Vidhi Setu Way.",
   /** Quiet credibility markers under the hero CTAs. Keep these factual. */

@@ -5,6 +5,7 @@ import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { StickyConsultBar } from "./StickyConsultBar";
 import { DisclaimerGate } from "./DisclaimerGate";
+import { ClmLauncher } from "./ClmLauncher";
 import {
   dur,
   ease,
@@ -70,9 +71,10 @@ export function SiteLayout() {
         </main>
         <Footer />
         <StickyConsultBar />
+        <ClmLauncher />
         <DisclaimerGate />
         <Toaster
-          position="bottom-right"
+          position="bottom-left"
           toastOptions={{
             classNames: {
               toast: "rounded-sm border border-border bg-card font-sans text-sm text-foreground",

@@ -1,6 +1,6 @@
 import * as React from "react";
 import { Link, NavLink as RouterNavLink, useLocation } from "react-router-dom";
-import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/common/Section";
 import { Logo } from "@/components/common/Logo";
@@ -114,13 +114,6 @@ export function Header() {
         </nav>
 
         <div className="hidden shrink-0 items-center gap-3 xl:flex">
-          <Button asChild size="sm" variant="outline">
-            <a href={site.clmUrl} target="_blank" rel="noopener noreferrer">
-              CLM Tool
-              <ArrowUpRight aria-hidden />
-              <span className="sr-only">(opens in a new tab)</span>
-            </a>
-          </Button>
           <Magnetic>
             <Button asChild size="sm">
               <Link to={site.cta.primary.href}>{site.cta.primary.label}</Link>
@@ -159,12 +152,6 @@ export function Header() {
             <div className="mt-8 flex flex-col gap-3">
               <Button asChild size="lg">
                 <Link to={site.cta.primary.href}>{site.cta.primary.label}</Link>
-              </Button>
-              <Button asChild variant="outline" size="lg">
-                <a href={site.clmUrl} target="_blank" rel="noopener noreferrer">
-                  CLM Tool
-                  <ArrowUpRight aria-hidden />
-                </a>
               </Button>
               <Button asChild variant="outline" size="lg">
                 <a href={`tel:${site.contact.phoneHref}`}>Call {site.contact.phone}</a>

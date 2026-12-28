@@ -24,7 +24,7 @@ export function ClmSection() {
 
   return (
     <Section ref={ref}>
-      <div className="grid gap-14 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-20">
+      <div className="grid grid-cols-1 gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center lg:gap-20">
         <div>
           <SectionHeading eyebrow={clm.eyebrow} headline={clm.headline} supporting={clm.supporting} />
           <Button asChild size="lg" className="mt-9">
@@ -36,11 +36,11 @@ export function ClmSection() {
           </Button>
         </div>
 
-        <div data-clm="panel" className="border border-border bg-card">
+        <div data-clm="panel" className="min-w-0 border border-border bg-card">
           {/* The drawn document. Decorative: the feature list below says it in words. */}
           <div aria-hidden className="border-b border-border p-7 md:p-9">
             <div className="flex items-center justify-between gap-4">
-              <span className="truncate text-[0.6875rem] uppercase tracking-eyebrow text-muted-foreground">
+              <span className="min-w-0 truncate text-[0.6875rem] uppercase tracking-eyebrow text-muted-foreground">
                 Master Services Agreement
               </span>
               <span className="shrink-0 whitespace-nowrap text-[0.6875rem] uppercase tracking-eyebrow text-accent">

@@ -84,15 +84,19 @@ export function Hero() {
         data-hero="content"
         className="flex min-h-[calc(100svh-5rem)] flex-col items-center justify-center py-20 text-center md:py-24"
       >
-        <h1 className="mx-auto max-w-[18ch] font-display text-[2.5rem] leading-[1.08] text-primary md:text-[3.5rem] lg:text-[4.25rem]">
-          {hero.headline}
+        <h1 className="mx-auto font-display text-[2.75rem] leading-[1.04] tracking-[-0.01em] text-primary sm:text-[3.375rem] md:text-[4rem] lg:text-[5.25rem] xl:text-[5.75rem]">
+          {/* Phones: one word per line. From sm up: two lines, the break before "&". */}
+          <span className="block sm:inline">{hero.headline.first}</span>{" "}
+          <em className="block italic sm:inline">{hero.headline.second}</em>
+          <br aria-hidden className="hidden sm:block" />
+          <span className="block sm:inline">
+            <span className="pr-[0.08em] text-[1.05em] italic text-accent">&amp;</span>{" "}
+            {hero.headline.last}
+          </span>
         </h1>
 
         <div data-motion="lead" className="mx-auto mt-7">
-          <p className="text-[0.75rem] font-medium uppercase italic tracking-eyebrow text-primary/75">
-            {hero.strip.join(" / ")}
-          </p>
-          <p className="mt-3 max-w-2xl text-balance text-lg italic leading-relaxed text-primary/75">
+          <p className="max-w-2xl text-balance text-lg leading-relaxed text-primary/75">
             {hero.supporting}
           </p>
         </div>
