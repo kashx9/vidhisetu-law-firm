@@ -1,6 +1,6 @@
 import * as React from "react";
 import { useLocation } from "react-router-dom";
-import { ExternalLink, Scale } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { site } from "@/content/site";
 import { cn } from "@/lib/utils";
 
@@ -34,7 +34,6 @@ export function ClmLauncher() {
         shown ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0",
       )}
     >
-      <Scale aria-hidden className="h-5 w-5 shrink-0 text-accent lg:h-6 lg:w-6" strokeWidth={1.75} />
       <span className="flex flex-col leading-tight">
         <span className="text-sm font-semibold lg:text-base">{site.clmLauncher.label}</span>
         <span className="hidden text-[0.8125rem] text-accent lg:block">{site.clmLauncher.caption}</span>
