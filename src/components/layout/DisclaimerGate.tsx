@@ -5,14 +5,8 @@ import { getLenis } from "@/providers/SmoothScroll";
 import { disclaimer } from "@/content/disclaimer";
 import { getLegalDocument } from "@/content/legal";
 import { Markdown } from "@/components/common/Markdown";
-
-function hasAccepted() {
-  try {
-    return localStorage.getItem(disclaimer.storageKey) === "1";
-  } catch {
-    return false;
-  }
-}
+import { ScrollTrigger } from "@/lib/motion";
+import { announceDisclaimerClosed, isDisclaimerAccepted } from "@/lib/disclaimer";
 
 /**
  * First-visit Bar Council disclaimer. It cannot be dismissed except by ticking
@@ -20,7 +14,7 @@ function hasAccepted() {
  * popup itself (with a way back), so reading them never exposes the site.
  */
 export function DisclaimerGate() {
-  const [open, setOpen] = React.useState(() => !hasAccepted());
+  const [open, setOpen] = React.useState(() => !isDisclaimerAccepted());
   const [checked, setChecked] = React.useState(false);
   const [docSlug, setDocSlug] = React.useState<string | null>(null);
   const doc = docSlug ? getLegalDocument(docSlug) : undefined;
@@ -43,6 +37,26 @@ export function DisclaimerGate() {
       html.style.overflow = previous;
       lenis?.start();
     };
+  }, [visible]);
+
+  // Runs on the real open → closed change only. (Effect cleanups also run on
+  // remounts, e.g. React's dev double-mount, so they can't carry this.)
+  const wasOpen = React.useRef(visible);
+  React.useEffect(() => {
+    if (visible) {
+      wasOpen.current = true;
+      return;
+    }
+    if (!wasOpen.current) return;
+    wasOpen.current = false;
+    // The scroll lock hid the scrollbar, so pinned sections measured the page
+    // ~15px too wide and the page scrolled sideways. Re-measure now the
+    // scrollbar is back, then tell the page (the hero entrance) it can start.
+    const frame = requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+      announceDisclaimerClosed();
+    });
+    return () => cancelAnimationFrame(frame);
   }, [visible]);
 
   if (!visible) return null;

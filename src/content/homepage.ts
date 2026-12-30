@@ -11,15 +11,8 @@
 import { site } from "./site";
 
 export const hero = {
-  /**
-   * Set as "Consulting, *Compliance* / & Growth." — the second word in italic,
-   * a brass ampersand opening the second line.
-   */
-  headline: {
-    first: "Consulting,",
-    second: "Compliance",
-    last: "Growth.",
-  },
+  /** Three stacked words; a gold dash steps down them on load. No punctuation is shown. */
+  headline: ["Consulting", "Compliance", "Growth"],
   supporting: "Helping Businesses Navigate, Strengthen & Scale.",
   /** Signature line, set in italic under the hero CTAs. */
   tagline: "Ask. Understand. Act. — The Vidhi Setu Way.",
